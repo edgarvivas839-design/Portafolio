@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio | Edgar Vivas</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: #0b0f19;
+      color: #ffffff;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 10, 18, 0.85);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 18px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #60a5fa;
+    }
+
+    /* HEADER */
+    header {
+      padding: 90px 20px 70px;
+      text-align: center;
+      background: radial-gradient(circle at top, #2563eb, #0b0f19);
+    }
+
+    header h1 {
+      font-size: 46px;
+      margin: 0;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin-top: 18px;
+      font-size: 16px;
+      color: #dbeafe;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .buttons {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn-main {
+      padding: 14px 30px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #3b82f6, #9333ea);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+      font-size: 14px;
+    }
+
+    .btn-main:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 30px rgba(147, 51, 234, 0.4);
+    }
+
+    .btn-sec {
+      padding: 14px 30px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .btn-sec:hover {
+      background: rgba(255,255,255,0.12);
+      transform: scale(1.04);
+    }
+
+    /* SECCIONES */
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .title {
+      font-size: 18px;
+      margin-bottom: 30px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* ABOUT */
+    .about {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 35px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .about h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .about p {
+      margin-top: 15px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #cbd5e1;
+    }
+
+    .about-info {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #e0f2fe;
+      line-height: 1.9;
+    }
+
+    .about-info span {
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 45px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 26px;
+      transition: 0.35s;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.6), rgba(147,51,234,0.6));
+      border-radius: 50%;
+      filter: blur(20px);
+      opacity: 0.7;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border: 1px solid rgba(147, 51, 234, 0.8);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #bfdbfe;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .card p {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      transition: 0.3s;
+      font-size: 13px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #3b82f6, #9333ea);
+      border: 1px solid transparent;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 35px;
+      background: #070a12;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <h2>EDGAR VIVAS</h2>
+    <div>
+      <a href="#sobremi">Sobre mí</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="https://TU-LINK-BEHANCE.com" target="_blank">Behance</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header>
+    <h1>EDGAR IVAN VIVAS VALDERRABANO</h1>
+    <p>
+      Diseñador gráfico en formación con interés en ilustración tradicional, diseño editorial,
+      diseño digital y modelado 3D. Me gusta crear piezas visuales claras, creativas y con buen estilo.
+    </p>
+
+    <div class="buttons">
+      <a class="btn-main" href="https://TU-LINK-PORTAFOLIO-GENERAL.com" target="_blank">
+        Ver Portafolio Completo
+      </a>
+
+    
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <div class="container" id="sobremi">
+    <div class="title">Sobre mí</div>
+
+    <div class="about">
+      <h3>Perfil Profesional</h3>
+      <p>
+        Soy estudiante de Diseño Gráfico con enfoque en comunicación visual, ilustración tradicional,
+        diseño editorial y proyectos digitales. Me considero una persona creativa, responsable y con buena
+        disposición para trabajar en equipo. Busco seguir desarrollando mis habilidades y participar en
+        proyectos donde pueda aportar ideas y mejorar mi experiencia profesional.
+      </p>
+
+      <div class="about-info">
+        📍 <span>Cuautitlán Izcalli, Estado de México</span> <br>
+        📧 <span>edgarvivas839@gmail.com</span> <br>
+        📱 <span>55 6358 4112</span> <br>
+        🎨 <span>Behance / Drive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRABAJOS -->
+  <div class="container" id="trabajos">
+    <div class="title">Mis Trabajos</div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="tag">Diseño Editorial</div>
+        <h3>Rediseño de Libro – Los Diminutos</h3>
+        <p>
+          Propuesta editorial con rediseño de portada y páginas interiores, trabajando tipografía,
+          jerarquía visual y estructura de lectura.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/1Cs5Y7PHWjuBSS2YPxN5HC1eE2CfsOD7P/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Ilustración Tradicional</div>
+        <h3>Paisaje en Acuarela</h3>
+        <p>
+          Ilustración tradicional realizada con acuarela, enfocada en perspectiva, atmósfera y mezcla de tonos.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/1iBQ1q1badWpYLTmYwivEqBbTZ_-pj-VW/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Ilustración Tradicional</div>
+        <h3>Flores en Acuarela</h3>
+        <p>
+          Estudio de flores en acuarela trabajando degradados, volumen y detalles orgánicos.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/1v_JMxOqB-8CrWxcj6Aduxssry2sGnlic/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Ilustración Tradicional</div>
+        <h3>Hoja Otoñal en Acuarela</h3>
+        <p>
+          Ilustración natural enfocada en textura, contraste y uso de colores cálidos.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/16J0Q23N0taOS-JG41NQhWY4za1I2bhKF/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Técnica Mixta</div>
+        <h3>Personaje Robot (Ilustración)</h3>
+        <p>
+          Diseño e ilustración de personaje con colores intensos, contraste y estilo conceptual sci-fi.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/1xfTP82Qzk-3puQUTdSLK1P56-PdEFDp9/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Dibujo Técnico</div>
+        <h3>Plano Arquitectónico – Distribución</h3>
+        <p>
+          Plano arquitectónico realizado como ejercicio de precisión y organización espacial, trabajando escala y estructura.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/1fsYLPfBKbvlRjvQwCyjUlHMjOeC43dgc/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">Dibujo Técnico</div>
+        <h3>Plano Arquitectónico – Detalles</h3>
+        <p>
+          Desarrollo de un segundo plano con detalles interiores y medidas para reforzar lectura gráfica y proporciones.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/1mSFjCFGZwMKBBdjZpDb-fEX-ZbnYLi2a/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">3D / Blender</div>
+        <h3>Escenario 3D – Estación / Tren</h3>
+        <p>
+          Modelado de escenario 3D en Blender utilizando estructuras geométricas, distribución de espacio y perspectiva.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/1NN31l4TQQ0R3f8M5TD0_6bGwWDVYEmXk/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">3D / Render</div>
+        <h3>Render de Producto – Botellas</h3>
+        <p>
+          Diseño y renderizado de botellas tipo perfume, trabajando materiales, iluminación tipo estudio y presentación comercial.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/1ieVMLAMI6HZssj5QuI-93YJnAE1LfAvy/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+      <div class="card">
+        <div class="tag">3D / Abstracto</div>
+        <h3>Composición Geométrica Abstracta</h3>
+        <p>
+          Composición abstracta en Blender con figuras geométricas para practicar simetría, proporción y estética minimalista.
+        </p>
+        <a class="btn" href="https://drive.google.com/file/d/13cFU2kW1X5lmY0c_hzartJsyAFeExNOu/view?usp=drive_link" target="_blank">Ver proyecto</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 | Portafolio de Diseño Gráfico - Edgar Ivan Vivas Valderrabano
+  </footer>
+
+</body>
+</html>
